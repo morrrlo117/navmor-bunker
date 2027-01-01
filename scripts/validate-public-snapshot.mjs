@@ -1,0 +1,12 @@
+import { readFileSync } from 'node:fs';
+import { strict as assert } from 'node:assert';
+const data = JSON.parse(readFileSync(process.argv[2] || new URL('../snapshot.json', import.meta.url), 'utf8'));
+const expected = ['boundedEffects','development','fullGameValidated','readiness','schema','technicalChecks','updatedAt'];
+assert.deepEqual(Object.keys(data).sort(), expected, 'Unexpected or missing snapshot field');
+assert.equal(data.schema, 1);
+assert.ok(Number.isInteger(data.readiness) && data.readiness >= 0 && data.readiness <= 100, 'Readiness must be an integer 0..100');
+for (const k of ['boundedEffects', 'technicalChecks']) assert.ok(Number.isSafeInteger(data[k]) && data[k] >= 0, 'Invalid '+k);
+assert.ok(['moving','blocked','ready','paused'].includes(data.development), 'Invalid development status');
+assert.equal(typeof data.fullGameValidated, 'boolean');
+assert.ok(typeof data.updatedAt === 'string' && Number.isFinite(Date.parse(data.updatedAt)) && Date.parse(data.updatedAt) <= Date.now() + 60000, 'Invalid snapshot timestamp');
+console.log('Public snapshot schema valid.');
