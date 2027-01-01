@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16140f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Публичное окно ИИ-лаборатории настольной игры НавьМор. Диспетчерская и анимированный разрез бункера.">
+<title>NAVMOR // DEVELOPMENT BUNKER</title><link rel="stylesheet" href="./style.css">
+<link rel="preload" as="image" href="./assets/promotion-art.webp">
+<link rel="preload" as="image" href="./assets/bunker-art.webp">
+<link rel="preload" as="image" href="./assets/bunker-tester-one.webp">
+<link rel="preload" as="image" href="./assets/bunker-beta-lab-sprites.webp">
+<link rel="preload" as="image" href="./assets/bunker-promotion-active-sprites.webp">
+<link rel="preload" as="image" href="./assets/bunker-promotion-two-bays.webp">
+<link rel="preload" as="image" href="./assets/bunker-promotion-leader-woman.webp">
+<link rel="preload" as="image" href="./assets/bunker-core-heart.webp">
+<link rel="preload" as="image" href="./assets/bunker-core-hall.webp">
+<link rel="preload" as="image" href="./assets/bunker-command.webp">
+<link rel="preload" as="image" href="./assets/bunker-technician-sprites.webp">
+<link rel="preload" as="image" href="./assets/bunker-network-creature.webp">
+</head><body><main class="shell">
+<header class="top"><div class="brand"><img src="./assets/emblem.jpg" alt="Эмблема НавьМор"><div><div class="serial">NAVMOR // DEVELOPMENT BUNKER · SECTOR 01</div><h1>ОФИС РАЗРАБОТКИ</h1><p>ИИ-лаборатория · публичная витрина · v3.2</p></div></div><div class="headerstatus"><span class="status">ТОЛЬКО ПРОСМОТР</span></div></header>
+<section class="command-suite" id="commandSuite" aria-labelledby="commandTitle">
+<div class="suite-label"><div><span class="serial">ЭТАЖ 01 · ДАШБОРД</span><h2 id="commandTitle">Дашборд</h2></div><span class="public-stamp" id="snapshotTop">Публичный снимок</span></div>
+<div class="dispatch-overview" aria-label="Направления работы лаборатории">
+<section class="ops-panel"><div class="ops-head"><h3>ТЕСТИРОВАНИЕ</h3><span class="ops-status" data-state="idle">ПОДГОТОВКА</span></div><div class="ops-counts"><div><b>3</b><small>агента-тестировщика</small></div><div><b id="boundedTop">—</b><small>эффектов проверено отдельно</small></div><div><b id="checkTop">—</b><small>технических проверок</small></div></div><div class="ops-task"><span>Текущий этап</span><p>Проверка правил цифрового движка. Полноценные партии пока не начались.</p></div></section>
+<section class="ops-panel"><div class="ops-head"><h3>ПРОДВИЖЕНИЕ</h3><span class="ops-status">НАПРАВЛЕНИЯ</span></div><div class="ops-list"><div class="ops-row"><b>Дневник разработки</b><p>История создания игры и ИИ-лаборатории</p></div><div class="ops-row"><b>Мир НавьМора</b><p>Артбук, персонажи и визуальный язык</p></div><div class="ops-row"><b>Сообщество</b><p>Знакомство с будущими игроками</p></div></div></section>
+<section class="ops-panel"><div class="ops-head"><h3>ИНТЕГРАЦИИ</h3><span class="ops-status">ПУБЛИЧНАЯ ВИТРИНА</span></div><div class="ops-list"><div class="ops-row"><b>НавьМор</b><p>Настольная игра и будущая цифровая версия</p></div><div class="ops-row"><b>Офис агентов</b><p>Анимации показывают устройство лаборатории</p></div><div class="ops-row"><b>Публичный снимок</b><p>Внутренние инструменты и рабочие данные недоступны</p></div></div></section>
+</div>
+<div class="command-room"><canvas id="dashboardAmbient" class="ambient-layer" width="1672" height="941" aria-hidden="true"></canvas><canvas id="dashboardTechnician" class="ambient-layer technician-layer" width="1672" height="941" aria-hidden="true"></canvas>
+<div class="monitor" id="monitor"><div class="monitor-head"><div><div class="terminal-kicker">NAVMOR / AGENCY MANAGEMENT TERMINAL</div><h3>ДИСПЕТЧЕРСКАЯ ЛАБОРАТОРИИ</h3></div><div class="link-status"><span class="signal" aria-hidden="true"></span><span>Публичный снимок</span></div></div>
+<div class="monitor-grid"><div class="monitor-staff"><div class="glass-title"><span>ЦЕНТР РЕШЕНИЙ</span><span>3 агента</span></div><div class="crew-cards">
+<div class="crew-record" data-role="sigma"><span class="miniature"></span><div class="crew-meta"><b>Тестировщик-1</b><small>Схватки, урон, начало партии</small></div></div>
+<div class="crew-record" data-role="lambda"><span class="miniature"></span><div class="crew-meta"><b>Тестировщик-2</b><small>Фрагменты, Акты, Модификаторы</small></div></div>
+<div class="crew-record" data-role="alpha"><span class="miniature"></span><div class="crew-meta"><b>Тестировщик-3</b><small>Протоколы, финал, условия победы</small></div></div></div>
+<div class="seat-head"><strong>ЦИФРОВИЗАЦИЯ ЯДРА</strong><span id="engineProgressLabel" class="ep-status" data-state="unknown">НЕТ СНИМКА</span></div>
+<div id="engineProgressChart" class="engine-progress"><b class="public-score" id="score">—</b><div class="ep-bar" role="progressbar" aria-label="Готовность к первому сквозному тесту" id="progressBar"><span class="ep-segment" data-kind="bounded" id="progressFill"></span></div><p class="ep-short">Ориентировочная готовность к первому сквозному тесту</p></div>
+<p class="monitor-footnote" id="staffNote">Проверенный публичный снимок, не прямая трансляция.</p>
+</div><div class="monitor-log"><div class="glass-title"><span>ЗНАЧИМЫЕ СОБЫТИЯ</span><span>РАЗРАБОТКА</span></div>
+<div class="event-log" aria-label="Публичные этапы разработки">
+<div class="event-entry"><span class="event-kind">ЯДРО</span> Один движок для агентных тестов и будущей онлайн-беты.</div>
+<div class="event-entry"><span class="event-kind">ПРОВЕРКА</span> Карточные эффекты проверяются по отдельности и во взаимодействии.</div>
+<div class="event-entry"><span class="event-kind">БЕТА</span> Полноценные партии и баланс ещё предстоит проверить.</div>
+<div class="event-entry"><span class="event-kind">ЛАБОРАТОРИЯ</span> Диспетчерская, агенты, архив, продвижение и сердце-реактор.</div>
+</div><p class="monitor-footnote">Анимации декоративные. Они не означают, что конкретный агент прямо сейчас выполняет задачу.</p></div></div></div></div>
+</section>
+<section class="frame scene-frame" id="complexMap" aria-label="Общий вид комплекса">
+<div class="framebar"><div><b>РАЗРЕЗ БУНКЕРА</b><span> · ОБЩИЙ ВИД</span></div><span class="public-stamp">Только просмотр</span></div>
+<div class="bunker-overview" tabindex="0" aria-label="Карта комплекса: на узком экране доступна горизонтальная прокрутка"><div class="viewport bunker-stage" id="viewport"><canvas id="scene" width="1448" height="2108" role="img" aria-label="Девять этажей исследовательского комплекса"></canvas><div class="floor-nav door-nav" id="floorNav" aria-label="Названия этажей"></div></div></div>
+<div class="scene-foot"><span>Атмосферная анимация</span><span id="updated">Публичный снимок</span></div></section>
+</main><script src="./scene.js"></script><script src="./public.js"></script><script src="./ambient.js"></script><script src="./technician.js"></script></body></html>
